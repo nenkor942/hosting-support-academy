@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L1 Hosting Support Academy</title>
+<meta name="description" content="Interactive learning academy for Level 1 web hosting support: Linux, networking, DNS, web servers, email, cPanel, WordPress, troubleshooting and customer communication.">
+<style>
+:root{color-scheme:light dark;--bg:#101820;--panel:#17232e;--panel2:#1d2c38;--text:#eaf1f5;--muted:#a9bac6;--line:#304452;--accent:#55c2a3;--accent2:#f0b35b;--danger:#ff7777;--code:#0b1218;--shadow:0 12px 30px #0003}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#1d3943 0,transparent 38%),var(--bg);color:var(--text);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:42px 22px 26px;max-width:1180px;margin:auto} .eyebrow{color:var(--accent);font-weight:800;letter-spacing:.15em;text-transform:uppercase;font-size:.75rem}
+h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.05;margin:10px 0 14px;max-width:850px;letter-spacing:-.04em}
+.lead{max-width:780px;color:var(--muted);font-size:1.08rem}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.badge{border:1px solid var(--line);border-radius:99px;padding:5px 11px;color:var(--muted);font-size:.82rem}
+main{max-width:1180px;margin:auto;padding:0 22px 60px}
+.progressbox{background:var(--panel);border:1px solid var(--line);padding:16px;border-radius:16px;margin:10px 0 18px;box-shadow:var(--shadow)}
+.progresshead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.bar{height:9px;background:#31414c;border-radius:20px;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),#b0e4b7);transition:width .25s}
+nav{display:flex;gap:8px;flex-wrap:wrap;position:sticky;top:0;z-index:5;padding:12px 0;background:#101820ed;backdrop-filter:blur(12px)}
+nav button,.btn{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:9px 13px;border-radius:10px;cursor:pointer;font:inherit;font-size:.9rem}
+nav button[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:#08251e;font-weight:800}
+section{padding-top:12px}section[hidden]{display:none}
+h2{font-size:1.55rem;letter-spacing:-.02em;margin:20px 0 8px}h3{font-size:1.08rem;margin:0 0 7px}
+p{margin:7px 0 12px}.muted,.desc{color:var(--muted)}.small{font-size:.88rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:13px}
+.card{background:linear-gradient(150deg,var(--panel),#15212a);border:1px solid var(--line);border-radius:15px;padding:17px;margin:11px 0;box-shadow:var(--shadow)}
+.card p:last-child{margin-bottom:0}.tag{display:inline-block;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);font-weight:800;margin-bottom:5px}
+.note{border-left:4px solid var(--accent);background:#17342f;padding:12px 15px;border-radius:0 10px 10px 0;margin:14px 0}
+.warn{border-left-color:var(--accent2);background:#3a3020}.danger{border-left-color:var(--danger);background:#3a2226}
+table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{text-align:left;padding:9px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--accent);font-weight:800}.tablewrap{overflow-x:auto}
+code,pre{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}code{background:var(--code);padding:2px 5px;border-radius:5px;color:#b9e8d8}
+.cmd{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--code);border:1px solid var(--line);border-radius:9px;padding:9px 10px;margin:8px 0}
+.cmd pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;color:#c9e8dc;font-size:.9rem}.cmd button{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:7px;padding:5px 9px;cursor:pointer}
+details{border:1px solid var(--line);border-radius:11px;padding:12px 14px;margin:9px 0;background:#17232e}summary{cursor:pointer;font-weight:750}details p,details ul{color:var(--muted)}
+ul,ol{padding-left:22px}li{margin:5px 0}
+.check{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}.check input{margin-top:5px;accent-color:var(--accent);transform:scale(1.15)}
+input[type=search]{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);font:inherit;margin:10px 0}
+.kbd{font-family:monospace;border:1px solid var(--line);border-bottom-width:3px;border-radius:5px;padding:1px 5px;color:var(--muted)}
+footer{max-width:1180px;margin:auto;padding:0 22px 40px;color:var(--muted);font-size:.85rem}
+@media(max-width:600px){header{padding-top:28px}main{padding:0 14px 40px}nav{gap:6px}nav button{font-size:.82rem;padding:8px 10px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="eyebrow">Practical training • Beginner to job-ready</div>
+ <h1>L1 Hosting Support<br><span style="color:var(--accent)">Academy</span></h1>
+ <p class="lead">A practical field guide to diagnosing websites, domains, email and hosting accounts — with Linux commands, safe troubleshooting workflows, realistic labs and customer communication practice.</p>
+ <div class="badges"><span class="badge">Level 1 support</span><span class="badge">Linux & networking</span><span class="badge">cPanel / WordPress</span><span class="badge">Ticket handling</span></div>
+</header>
+<main>
+ <div class="progressbox"><div class="progresshead"><strong>Your learning progress</strong><span id="progressText" class="muted">0 of 0 completed</span></div><div class="bar"><i id="progressBar"></i></div><p class="small">Your checklist is saved in this browser when local storage is available.</p></div>
+ <nav role="tablist" aria-label="Academy chapters">
+  <button role="tab" aria-selected="true" data-tab="start">Start here</button>
+  <button role="tab" aria-selected="false" data-tab="tickets">Ticket workflow</button>
+  <button role="tab" aria-selected="false" data-tab="linux">Linux</button>
+  <button role="tab" aria-selected="false" data-tab="network">Networking</button>
+  <button role="tab" aria-selected="false" data-tab="dns">DNS</button>
+  <button role="tab" aria-selected="false" data-tab="web">Web stack</button>
+  <button role="tab" aria-selected="false" data-tab="email">Email</button>
+  <button role="tab" aria-selected="false" data-tab="wp">WordPress</button>
+  <button role="tab" aria-selected="false" data-tab="security">Security</button>
+  <button role="tab" aria-selected="false" data-tab="labs">Practice labs</button>
+  <button role="tab" aria-selected="false" data-tab="people">Customers</button>
+  <button role="tab" aria-selected="false" data-tab="interview">Interview</button>
+  <button role="tab" aria-selected="false" data-tab="glossary">Glossary</button>
+  <button role="tab" aria-selected="false" data-tab="plan">Study plan</button>
+ </nav>
+
+ <section id="start">
+  <h2>1. Understand the job before memorising commands</h2>
+  <div class="note"><b>The L1 mission:</b> establish what is broken, gather evidence, resolve issues that are within your permissions and documented procedures, communicate clearly, and escalate the rest with useful notes. You are not expected to know everything or to make risky server changes.</div>
+  <div class="grid">
+   <div class="card"><span class="tag">What you support</span><h3>Customer-facing services</h3><ul><li>Domains, DNS and SSL certificates</li><li>Websites, hosting accounts and control panels</li><li>Mailboxes, webmail and mail clients</li><li>WordPress and common CMS problems</li><li>FTP/SFTP, databases and backups</li></ul></div>
+   <div class="card"><span class="tag">What good looks like</span><h3>Core support skills</h3><ul><li>Ask focused questions; do not guess</li><li>Reproduce and narrow down the issue</li><li>Use evidence: errors, timestamps, logs, DNS answers</li><li>Follow runbooks and permission boundaries</li><li>Explain the outcome in plain language</li></ul></div>
+   <div class="card"><span class="tag">Know your boundary</span><h3>L1 vs L2/L3</h3><p><b>L1:</b> account checks, standard settings, basic DNS/email/web troubleshooting, known fixes and customer guidance.</p><p><b>L2/L3:</b> complex server faults, infrastructure/network incidents, security investigations, advanced database or application debugging, changes requiring elevated access.</p></div>
+  </div>
+  <h3>A useful mental model: follow the request</h3>
+  <div class="card"><p><b>Browser → DNS → network → web server → application → database</b></p><p class="muted">A website request travels through several layers. A failure at any layer can look like “my website is down”. Your job is to find the layer where the evidence changes.</p></div>
+  <div class="note warn"><b>Important:</b> this is a general training resource, not a company runbook. Actual hosting providers differ in tools, paths, ports, service names, escalation rules and customer permissions. Follow your employer's documentation first.</div>
+ </section>
+
+ <section id="tickets" hidden>
+  <h2>2. The life of a support ticket</h2>
+  <ol>
+   <li><b>Read carefully.</b> Identify the service, domain, account, exact symptom, start time, affected users and any recent changes.</li>
+   <li><b>Set scope and priority.</b> Is one mailbox affected or every customer? Is the whole website down? Check the employer's severity and SLA policy.</li>
+   <li><b>Reproduce.</b> Test from an appropriate external perspective. Record the exact URL, error, timestamp and test conditions.</li>
+   <li><b>Check the simplest causes first.</b> Expiry, DNS, service status, storage quota, credentials, configuration, recent changes.</li>
+   <li><b>Make one controlled change at a time.</b> Confirm permission, impact and rollback path before changing anything.</li>
+   <li><b>Verify.</b> Repeat the original test. Check that the fix solved the actual symptom and did not break something else.</li>
+   <li><b>Communicate and document.</b> Explain what was checked, what changed, the result and any next steps.</li>
+   <li><b>Escalate with evidence.</b> State what is affected, what you tested, relevant output/logs, timestamps and why it is outside L1 scope.</li>
+  </ol>
+  <h3>Ticket intake questions</h3>
+  <div class="card"><ul><li>What exact domain, URL, mailbox or service is affected?</li><li>What error message do you see? Can you provide a screenshot with sensitive information hidden?</li><li>When did it start? Does it happen every time?</li><li>Does it affect everyone, one device, one network or one user?</li><li>Was anything changed recently — DNS, plugins, passwords, files, hosting plan?</li><li>What troubleshooting has already been attempted?</li></ul></div>
+  <h3>Example: “My website is down”</h3>
+  <details open><summary>Good diagnostic sequence</summary><ol><li>Confirm the exact domain and URL (root domain and www may differ).</li><li>Check whether the domain is expired or suspended in the account panel.</li><li>Check DNS answers and whether they point to the expected host.</li><li>Test HTTP/HTTPS response and note status code and redirects.</li><li>Check SSL validity, hosting account state, disk/inode usage and visible error logs if authorised.</li><li>If it is application-specific, check recent WordPress/plugin changes and escalate if deeper server investigation is needed.</li></ol></details>
+  <h3>Escalation note template</h3>
+  <div class="card"><p><b>Issue:</b> concise description and affected service.</p><p><b>Impact:</b> who/what is affected; scope and start time.</p><p><b>Tests:</b> commands, URLs, control-panel checks and results.</p><p><b>Evidence:</b> exact error, timestamps, relevant log excerpt (redacted).</p><p><b>Changes:</b> actions already taken and results; rollback status.</p><p><b>Request:</b> what help or investigation is needed from L2/L3.</p></div>
+  <h3>Typical tickets</h3><div class="tablewrap card"><table><tr><th>Customer says</th><th>Possible areas to check</th></tr>
+  <tr><td>“My site is down”</td><td>DNS, expiry, account suspension, HTTP status, SSL, server/app health</td></tr>
+  <tr><td>“Email stopped working”</td><td>Mailbox quota, password, client settings, MX, SMTP authentication, provider outage</td></tr>
+  <tr><td>“My site is slow”</td><td>Scope, network latency, page size, caching, plugins, resource limits, server metrics</td></tr>
+  <tr><td>“I cannot upload files”</td><td>Credentials, FTP/SFTP mode, path, quota, permissions, firewall/network</td></tr>
+  <tr><td>“I see a 403”</td><td>Permissions, access rules, security/WAF rules, index file, hosting configuration</td></tr>
+  <tr><td>“I see a 500”</td><td>Application/PHP error, .htaccess, plugin/theme, configuration; inspect authorised logs</td></tr></table></div>
+ </section>
+
+ <section id="linux" hidden>
+  <h2>3. Linux toolkit for hosting support</h2>
+  <p class="muted">Practise in your own VM or lab VPS. Examples assume a Linux shell; paths and service names vary by distribution and hosting stack.</p>
+  <div class="note danger"><b>Production safety:</b> do not paste commands blindly into a customer server. Avoid destructive commands, recursive permission changes, service restarts, firewall edits and database operations unless authorised and covered by a runbook.</div>
+  <input id="cmdSearch" type="search" placeholder="Search commands: disk, logs, process, DNS…">
+  <div id="commandList"></div>
+  <h3>Linux concepts you should be able to explain</h3>
+  <div class="grid">
+   <div class="card"><h3>Filesystem</h3><p><code>/</code> root, <code>/home</code> user files, <code>/var/log</code> logs, <code>/etc</code> configuration, <code>/tmp</code> temporary files. Hosting layouts can differ.</p></div>
+   <div class="card"><h3>Permissions</h3><p>Owner, group and others each get read (4), write (2), execute (1). <code>755</code> = owner rwx, others r-x. <code>644</code> = owner rw-, others r--. Directories need execute permission to traverse.</p></div>
+   <div class="card"><h3>Ownership</h3><p>Files run under users/groups. Incorrect ownership can cause access failures even when permission bits look reasonable. Do not change ownership without knowing the hosting platform's model.</p></div>
+   <div class="card"><h3>Processes & services</h3><p>A process is a running program. A service manager such as systemd supervises services. A service may be active while the application still has errors.</p></div>
+  </div>
+ </section>
+
+ <section id="network" hidden>
+  <h2>4. Networking fundamentals</h2>
+  <div class="grid">
+   <div class="card"><h3>IP address</h3><p>An address used to identify a network interface. IPv4 looks like <code>203.0.113.10</code>; IPv6 is longer and hexadecimal. One domain may resolve to multiple addresses.</p></div>
+   <div class="card"><h3>Ports</h3><p>A port identifies a service endpoint on a host. Common examples: HTTP 80, HTTPS 443, SSH 22, DNS 53, SMTP submission 587.</p></div>
+   <div class="card"><h3>TCP vs UDP</h3><p>TCP provides a connection-oriented byte stream with delivery/retransmission. UDP sends datagrams without the same delivery guarantees. DNS commonly uses UDP and can also use TCP.</p></div>
+   <div class="card"><h3>HTTP vs HTTPS</h3><p>HTTP is the web protocol. HTTPS is HTTP protected by TLS, which provides encryption and server authentication when certificates validate correctly.</p></div>
+  </div>
+  <h3>Useful network tests</h3>
+  <div class="card"><div class="cmd"><pre>ping -c 4 example.com</pre><button class="copy">Copy</button></div><p class="desc">Basic reachability/latency test. A failed ping does not prove a website is down; ICMP may be blocked.</p>
+  <div class="cmd"><pre>traceroute example.com</pre><button class="copy">Copy</button></div><p class="desc">Shows network path hops where responses are available. Some routers do not respond.</p>
+  <div class="cmd"><pre>curl -Iv https://example.com</pre><button class="copy">Copy</button></div><p class="desc">Verbose HTTPS connection test: useful for TLS negotiation, headers and response status.</p>
+  <div class="cmd"><pre>nc -vz mail.example.com 587</pre><button class="copy">Copy</button></div><p class="desc">Tests whether a TCP connection to a host/port can be established, if netcat is installed.</p></div>
+  <h3>HTTP status codes to recognise</h3>
+  <div class="tablewrap card"><table><tr><th>Code</th><th>Meaning</th><th>Support clue</th></tr>
+  <tr><td>200</td><td>OK</td><td>Request succeeded; page can still contain application errors.</td></tr><tr><td>301 / 302</td><td>Redirect</td><td>Check destination, redirect loops and HTTP/HTTPS or www rules.</td></tr><tr><td>400</td><td>Bad Request</td><td>Malformed request or application/proxy rule.</td></tr><tr><td>401</td><td>Unauthorised</td><td>Authentication required or failed.</td></tr><tr><td>403</td><td>Forbidden</td><td>Access denied by permissions, rules or security layer.</td></tr><tr><td>404</td><td>Not Found</td><td>Wrong URL, missing file or routing issue.</td></tr><tr><td>429</td><td>Too Many Requests</td><td>Rate limiting or request threshold.</td></tr><tr><td>500</td><td>Internal Server Error</td><td>Generic server/application failure; inspect logs.</td></tr><tr><td>502</td><td>Bad Gateway</td><td>Proxy could not get a valid upstream response.</td></tr><tr><td>503</td><td>Service Unavailable</td><td>Overload, maintenance or unavailable backend.</td></tr><tr><td>504</td><td>Gateway Timeout</td><td>Upstream did not respond in time.</td></tr></table></div>
+ </section>
+
+ <section id="dns" hidden>
+  <h2>5. DNS — the domain name system</h2>
+  <p>DNS translates names such as <code>example.com</code> into information computers use, such as IP addresses and mail-routing destinations.</p>
+  <div class="tablewrap card"><table><tr><th>Record</th><th>Purpose</th><th>Remember</th></tr>
+  <tr><td>A</td><td>Name → IPv4</td><td>Commonly points a website hostname to a server IPv4 address.</td></tr>
+  <tr><td>AAAA</td><td>Name → IPv6</td><td>IPv6 equivalent of A.</td></tr>
+  <tr><td>CNAME</td><td>Alias → canonical hostname</td><td>Usually cannot coexist with other record data at the same owner name.</td></tr>
+  <tr><td>MX</td><td>Mail exchanger</td><td>Lower preference number is tried first; target should be a hostname, not an IP.</td></tr>
+  <tr><td>TXT</td><td>Text data</td><td>Often used for SPF, DKIM, DMARC and domain verification.</td></tr>
+  <tr><td>NS</td><td>Authoritative nameservers</td><td>Delegates a DNS zone to nameservers.</td></tr>
+  <tr><td>CAA</td><td>Certificate authority authorisation</td><td>Can restrict which CAs may issue certificates for a domain.</td></tr>
+  <tr><td>PTR</td><td>Reverse DNS</td><td>Maps an IP address back to a name; often relevant to mail reputation.</td></tr>
+  <tr><td>SRV</td><td>Service location</td><td>Specifies host/port for certain services.</td></tr></table></div>
+  <h3>DNS vocabulary</h3><ul><li><b>Registrar:</b> company where a domain is registered.</li><li><b>Registry:</b> operator of a top-level domain such as .com.</li><li><b>Authoritative DNS:</b> source of the official records for a zone.</li><li><b>Recursive resolver:</b> server that looks up answers for a client and caches them.</li><li><b>TTL:</b> how long a DNS answer may be cached.</li><li><b>Propagation:</b> informal term for caches and systems updating after DNS changes; it is not one global switch.</li></ul>
+  <h3>DNS commands</h3><div class="card">
+   <div class="cmd"><pre>dig example.com A</pre><button class="copy">Copy</button></div>
+   <div class="cmd"><pre>dig example.com MX</pre><button class="copy">Copy</button></div>
+   <div class="cmd"><pre>dig example.com TXT</pre><button class="copy">Copy</button></div>
+   <div class="cmd"><pre>dig example.com NS</pre><button class="copy">Copy</button></div>
+   <div class="cmd"><pre>dig +trace example.com</pre><button class="copy">Copy</button></div>
+   <div class="cmd"><pre>dig example.com @1.1.1.1</pre><button class="copy">Copy</button></div>
+   <p class="desc">Replace example.com with a domain you are authorised to investigate. Compare the authoritative answer with more than one recursive resolver when appropriate.</p>
+  </div>
+  <div class="note warn"><b>Common trap:</b> changing nameservers is not the same as editing one DNS record. If nameservers are changed, the active DNS zone may move to a different provider. Confirm where the authoritative zone is hosted before editing records.</div>
+ </section>
+
+ <section id="web" hidden>
+  <h2>6. How a hosting website works</h2>
+  <div class="card"><p><b>Visitor → DNS lookup → IP address → TCP connection → TLS (HTTPS) → web server → PHP/application → database → response</b></p><p class="muted">Not every site uses every component, but this sequence is a useful diagnostic map.</p></div>
+  <div class="grid">
+   <div class="card"><h3>Web server</h3><p>Apache and Nginx receive HTTP requests and serve static files or pass dynamic requests to an application/runtime. They may also act as reverse proxies.</p></div>
+   <div class="card"><h3>PHP</h3><p>A server-side language commonly used by WordPress. PHP-FPM is a common process manager for PHP workers. PHP version and extensions matter to application compatibility.</p></div>
+   <div class="card"><h3>Database</h3><p>MySQL and MariaDB commonly store WordPress content, users and settings. A site may fail if database credentials, availability or connection limits are wrong.</p></div>
+   <div class="card"><h3>Control panel</h3><p>cPanel or another panel provides account-level tools for files, databases, mailboxes, DNS, SSL and backups. Exact features depend on provider and plan.</p></div>
+  </div>
+  <h3>Hosting vocabulary</h3><div class="tablewrap card"><table><tr><th>Term</th><th>Plain-English meaning</th></tr>
+  <tr><td>Shared hosting</td><td>Multiple customer accounts share a server's resources.</td></tr><tr><td>VPS</td><td>A virtual private server with allocated resources and more control.</td></tr><tr><td>Dedicated server</td><td>A physical server assigned to one customer.</td></tr><tr><td>Document root</td><td>Directory from which a website's files are served.</td></tr><tr><td>Inode</td><td>Filesystem object metadata entry; inode limits can be reached even when disk space remains.</td></tr><tr><td>Bandwidth</td><td>Amount of data transferred over a period.</td></tr><tr><td>SSL/TLS certificate</td><td>Certificate used to authenticate a domain/server for encrypted HTTPS.</td></tr><tr><td>Backup</td><td>Recoverable copy of data; confirm retention and restore scope, not just whether a backup exists.</td></tr></table></div>
+  <h3>Common control-panel checks</h3><ul><li>Account status, plan limits and domain mapping.</li><li>Disk space and inode usage.</li><li>Mailbox size and quota.</li><li>PHP version and extensions, if exposed to L1.</li><li>SSL status and renewal information.</li><li>File Manager, FTP/SFTP users and database tools.</li><li>Backup availability and restore policy.</li></ul>
+ </section>
+
+ <section id="email" hidden>
+  <h2>7. Email support fundamentals</h2>
+  <div class="tablewrap card"><table><tr><th>Protocol</th><th>Role</th><th>Common ports</th></tr><tr><td>IMAP</td><td>Access and synchronise mailbox on server</td><td>993 TLS; 143 STARTTLS/plain depending on configuration</td></tr><tr><td>POP3</td><td>Retrieve/download messages</td><td>995 TLS; 110 STARTTLS/plain depending on configuration</td></tr><tr><td>SMTP submission</td><td>Send outgoing mail from a client</td><td>465 implicit TLS; 587 commonly STARTTLS</td></tr><tr><td>SMTP server relay</td><td>Mail server-to-server transfer</td><td>25 (often restricted for end-user clients)</td></tr></table></div>
+  <h3>How to troubleshoot “I can't send or receive email”</h3><ol><li>Ask whether sending, receiving or both are failing; identify exact mailbox and error.</li><li>Test webmail if available. If webmail works, focus on client configuration/device/network.</li><li>Check mailbox exists, account status, quota and credentials through approved tools.</li><li>Confirm incoming/outgoing server hostnames, ports, encryption and authentication settings from provider documentation.</li><li>Check MX records for inbound delivery. Remember DNS changes may be cached.</li><li>For sending/delivery issues, collect bounce text and check SPF, DKIM, DMARC and sender reputation with approved tools.</li><li>Escalate suspected mail queue, server or reputation problems beyond L1 scope.</li></ol>
+  <h3>Email authentication</h3>
+  <div class="card"><p><b>SPF:</b> DNS policy listing which sending hosts are authorised for a domain. A domain should generally publish one SPF policy record; multiple SPF records can cause a permanent error.</p><p><b>DKIM:</b> cryptographic signature added to outgoing messages; receiving systems verify it using a public key in DNS.</p><p><b>DMARC:</b> policy and reporting layer that tells receivers how to handle mail failing alignment checks for SPF and/or DKIM.</p><p><b>Alignment:</b> authenticated domain must align with the visible From domain according to DMARC rules.</p></div>
+  <div class="note warn"><b>Do not promise inbox placement.</b> Correct DNS authentication improves legitimacy but cannot guarantee delivery to the inbox. Filtering, reputation, content and recipient policy also matter.</div>
+  <h3>Common email symptoms</h3><ul><li><b>Authentication failed:</b> password, username format, app password/MFA or authentication policy.</li><li><b>Mailbox full:</b> quota reached; messages may bounce or stop arriving.</li><li><b>Can receive but not send:</b> SMTP host/port/TLS/authentication or outbound restrictions.</li><li><b>Can send but not receive:</b> MX records, mailbox routing, quota, filtering or sender-side issue.</li><li><b>Mail goes to spam:</b> SPF/DKIM/DMARC, reputation, content and recipient filtering.</li></ul>
+ </section>
+
+ <section id="wp" hidden>
+  <h2>8. WordPress support</h2>
+  <p>WordPress is a PHP application backed by a database. L1 often handles basic access, updates, backups and known plugin/theme issues, subject to provider policy.</p>
+  <h3>Common WordPress problems</h3><div class="tablewrap card"><table><tr><th>Symptom</th><th>Possible cause / safe first checks</th></tr>
+  <tr><td>White screen / critical error</td><td>PHP fatal error, plugin/theme conflict, memory/resource limit. Check authorised PHP/error logs.</td></tr><tr><td>500 error</td><td>Application error, .htaccess, PHP configuration or permissions. Preserve the original file before any approved edit.</td></tr><tr><td>403 error</td><td>Access rule, permissions, security plugin/WAF or hosting protection.</td></tr><tr><td>404 on pages</td><td>Permalink/rewrite rules, missing content or incorrect document root.</td></tr><tr><td>Redirect loop</td><td>Conflicting HTTP/HTTPS or www rules, proxy SSL awareness, WordPress URL mismatch.</td></tr><tr><td>Cannot log in</td><td>Wrong URL/credentials, cookies, plugin conflict, security lockout or account issue.</td></tr><tr><td>Slow admin/site</td><td>Heavy plugins, theme, external calls, caching, database or hosting resource limits.</td></tr></table></div>
+  <h3>Safe troubleshooting order</h3><ol><li>Record URL, exact error, timestamp and scope.</li><li>Check hosting account status, resources and PHP version if permitted.</li><li>Check recent changes and available backups.</li><li>Inspect relevant logs without exposing secrets.</li><li>Use staging or a backup before risky changes whenever possible.</li><li>Disable plugins/change theme only when authorised, with a rollback plan and customer impact understood.</li><li>Verify frontend, admin login and key site functions after the change.</li></ol>
+  <div class="note danger"><b>Never casually edit the database or wp-config.php.</b> These changes can take a site offline or expose credentials. Do not ask customers to share passwords in tickets. Use approved secure access/reset procedures.</div>
+  <h3>Useful files and concepts</h3><ul><li><code>wp-config.php</code> — database connection and configuration; contains secrets.</li><li><code>.htaccess</code> — Apache directory-level configuration when enabled.</li><li><code>wp-content/plugins</code> — plugins.</li><li><code>wp-content/themes</code> — themes.</li><li><code>wp-content/uploads</code> — media uploads.</li><li>Permalinks — human-readable URL routing.</li></ul>
+ </section>
+
+ <section id="security" hidden>
+  <h2>9. Security, privacy and operational safety</h2>
+  <div class="note danger"><b>Golden rule:</b> customer data and production systems are not a practice environment. Verify identity, follow access policy, use least privilege and never disclose account information to an unauthorised person.</div>
+  <div class="grid">
+   <div class="card"><h3>Identity & access</h3><ul><li>Follow the official account-verification procedure.</li><li>Never request passwords or MFA codes in plain tickets.</li><li>Do not bypass account security because a requester sounds convincing.</li><li>Use only the access level required.</li></ul></div>
+   <div class="card"><h3>Customer data</h3><ul><li>Redact tokens, passwords, private keys and personal data from logs/screenshots.</li><li>Share only information the verified customer is authorised to receive.</li><li>Use approved channels for file transfers and credentials.</li></ul></div>
+   <div class="card"><h3>Change safety</h3><ul><li>Understand the impact before changing DNS, permissions or configuration.</li><li>Check backup/rollback availability.</li><li>Make one change at a time and document it.</li><li>Do not restart services or alter firewall rules without authorisation.</li></ul></div>
+   <div class="card"><h3>Suspicious activity</h3><ul><li>Preserve evidence and note timestamps.</li><li>Do not delete suspected malware or files unless the incident procedure says to.</li><li>Escalate suspected compromise, phishing or data exposure promptly.</li><li>Do not promise that a site is clean without proper verification.</li></ul></div>
+  </div>
+  <h3>Commands that deserve extra caution</h3>
+  <div class="card"><p><code>rm</code>, <code>chmod -R</code>, <code>chown -R</code>, <code>iptables</code>/<code>ufw</code>, <code>systemctl restart</code>, package upgrades, database writes and broad <code>find ... -exec</code> operations can have significant impact. Learn what they do in a lab; use them in production only under explicit authority and documented procedure.</p></div>
+ </section>
+
+ <section id="labs" hidden>
+  <h2>10. Realistic practice labs</h2>
+  <p class="muted">Try to solve each scenario before opening the suggested approach. Use a test domain and a lab machine only.</p>
+  <details><summary>Lab 1 — Domain points to the wrong server</summary><p><b>Scenario:</b> Customer moved hosting, but the domain still opens the old website.</p><p><b>Investigate:</b> check A/AAAA/CNAME, authoritative nameservers, TTL and whether www and apex records differ. Confirm the intended destination with the customer/account data.</p><p><b>Good outcome:</b> identify which DNS zone is authoritative and propose the smallest approved correction. Explain caching without promising an exact global update time.</p></details>
+  <details><summary>Lab 2 — Website returns HTTP 500</summary><p><b>Scenario:</b> Site worked yesterday; after a plugin update it returns 500.</p><p><b>Investigate:</b> exact URL/time, scope, recent change, PHP/application error log, account resources and backup availability.</p><p><b>Good outcome:</b> correlate the error with the change. Follow the approved rollback/plugin isolation process or escalate with the relevant log excerpt.</p></details>
+  <details><summary>Lab 3 — Email receives but cannot send</summary><p><b>Scenario:</b> Webmail receives messages, but desktop client cannot send.</p><p><b>Investigate:</b> exact SMTP error, outgoing server, port, TLS mode, username format, authentication and network restrictions.</p><p><b>Good outcome:</b> test the provider's documented submission settings; do not change MX records when inbound mail already works and the evidence points to SMTP.</p></details>
+  <details><summary>Lab 4 — Disk quota reached</summary><p><b>Scenario:</b> Customer cannot upload files and website backups fail.</p><p><b>Investigate:</b> account quota, filesystem usage, inode count, largest directories using approved panel tools, retention policy.</p><p><b>Good outcome:</b> identify the source of usage and explain safe cleanup/upgrade options. Never delete customer files without explicit authorisation.</p></details>
+  <details><summary>Lab 5 — SSL warning in browser</summary><p><b>Scenario:</b> Browser says the connection is not private.</p><p><b>Investigate:</b> certificate dates, hostname/SAN coverage, chain, SNI, www vs apex, DNS destination and whether HTTP redirects to HTTPS.</p><p><b>Good outcome:</b> identify mismatch/expiry/chain issue and follow provider certificate-renewal process.</p></details>
+  <details><summary>Lab 6 — Website slow for one customer</summary><p><b>Scenario:</b> Customer says the website is very slow, but your test looks normal.</p><p><b>Investigate:</b> device/browser, location/network, exact URL, time, reproducibility, DNS, latency, page assets and whether all pages are affected.</p><p><b>Good outcome:</b> distinguish local connectivity from site-wide performance. Gather comparable measurements before escalating.</p></details>
+  <details><summary>Lab 7 — Possible account compromise</summary><p><b>Scenario:</b> Customer reports unfamiliar files and unexpected redirects.</p><p><b>Investigate:</b> verify account owner, record timestamps and symptoms, preserve relevant evidence, follow incident response procedure.</p><p><b>Good outcome:</b> escalate promptly to the security/incident team. Do not improvise cleanup or claim the account is safe.</p></details>
+  <div class="note"><b>Challenge:</b> For every lab, write a customer update and an internal escalation note. A technically correct fix is only part of good support.</div>
+ </section>
+
+ <section id="people" hidden>
+  <h2>11. Customer communication</h2>
+  <p>Customers may be stressed, non-technical or worried about lost business. Your job is to be calm, clear, accurate and respectful — not to sound clever.</p>
+  <h3>A reliable reply structure</h3><ol><li>Acknowledge the issue and its impact.</li><li>Say what you checked in plain language.</li><li>Explain the finding without jargon, or define the jargon.</li><li>Give the next step and who owns it.</li><li>Set a realistic expectation; do not invent an ETA.</li></ol>
+  <div class="card"><span class="tag">Example customer reply</span><p>“Thanks for reporting this. I checked the domain's DNS response and confirmed that it is currently pointing to the previous hosting destination. Before making a change, I want to confirm the new destination with you so that we do not interrupt another service. Once confirmed, I can update the record according to our procedure and then verify the result.”</p></div>
+  <h3>Useful habits</h3><ul><li>Use short paragraphs and numbered steps for instructions.</li><li>Ask one or two precise questions at a time.</li><li>Never blame the customer, another team or “the internet”.</li><li>Do not say “fixed” until you have tested the original issue.</li><li>Do not promise a resolution time unless your team has confirmed it.</li><li>Separate facts from possibilities: “I confirmed…” vs “One possible cause is…”.</li></ul>
+  <h3>Translate jargon into plain English</h3><div class="tablewrap card"><table><tr><th>Technical phrase</th><th>Customer-friendly explanation</th></tr><tr><td>DNS cache / TTL</td><td>Some systems temporarily remember the old domain destination.</td></tr><tr><td>MX record</td><td>A DNS setting that tells other mail servers where to deliver your email.</td></tr><tr><td>HTTP 403</td><td>The server received the request but is refusing access to that page or file.</td></tr><tr><td>SSL certificate</td><td>The certificate that helps your browser verify the website's identity and create a secure connection.</td></tr><tr><td>Disk quota</td><td>The storage allowance for the hosting account has been reached.</td></tr></table></div>
+ </section>
+
+ <section id="interview" hidden>
+  <h2>12. Interview preparation</h2>
+  <p class="muted">Practise answering out loud in 60–90 seconds. Be honest about what you have done in a lab versus in a production environment.</p>
+  <details><summary>“How would you troubleshoot a website that is down?”</summary><p>“First I would confirm the exact domain, URL, error and when the issue started. I would check whether it affects everyone or only one user, then verify domain/account status, DNS, HTTP response and SSL. If the site reaches the application but returns an error, I would check the authorised logs and recent changes. I would make only changes allowed by the runbook, verify the result and escalate server-level issues with evidence.”</p></details>
+  <details><summary>“What is DNS?”</summary><p>“DNS is the system that translates domain names into information such as IP addresses and mail server destinations. A records point to IPv4 addresses, AAAA to IPv6, MX identifies mail exchangers, and TXT records can hold email-authentication policies. I would check which nameservers are authoritative before changing records.”</p></details>
+  <details><summary>“What is the difference between IMAP and POP3?”</summary><p>“IMAP keeps mail synchronised with the server across devices. POP3 is primarily designed to retrieve messages to a client and may download them locally, depending on settings. SMTP is used to send mail.”</p></details>
+  <details><summary>“What would you do if you cannot solve a ticket?”</summary><p>“I would not guess or make risky changes. I would document the symptom, impact, tests, exact errors, timestamps and actions already taken, then escalate to the right team with a clear request. I would keep the customer updated according to the support process.”</p></details>
+  <details><summary>“How do you handle an angry customer?”</summary><p>“I would stay calm, acknowledge the impact and avoid becoming defensive. I would clarify the issue, explain what I can verify, give the next action and keep the customer updated. I would not make promises I cannot control.”</p></details>
+  <details><summary>“What Linux commands have you used?”</summary><p>Talk through commands you have actually practised: <code>pwd</code>, <code>ls</code>, <code>grep</code>, <code>tail</code>, <code>df -h</code>, <code>free -h</code>, <code>ps</code>, <code>systemctl status</code>, <code>curl</code> and <code>dig</code>. Explain the question each command helps answer.</p></details>
+  <h3>Questions you can ask the employer</h3><ul><li>What ticketing system and control-panel tools does the team use?</li><li>What issues are L1 expected to resolve independently?</li><li>How are escalations handled between L1, L2 and L3?</li><li>What does onboarding and technical training look like?</li><li>How are quality, customer satisfaction and SLA performance measured?</li><li>How are shifts, weekends and handovers organised?</li></ul>
+ </section>
+
+ <section id="glossary" hidden>
+  <h2>13. Quick glossary</h2><input id="glossSearch" type="search" placeholder="Search glossary terms…">
+  <div id="glossaryList" class="grid"></div>
+ </section>
+
+ <section id="plan" hidden>
+  <h2>14. A practical 4-week study plan</h2>
+  <div class="note">Aim for 45–75 minutes per day, five days a week. Understanding and explaining a concept is more valuable than memorising a long command list.</div>
+  <div class="grid">
+   <div class="card"><span class="tag">Week 1</span><h3>Linux foundations</h3><ul><li>Terminal navigation and files</li><li>Users, groups and permissions</li><li>Processes, services and logs</li><li>Disk, memory and CPU basics</li><li>Explain 10 commands without notes</li></ul></div>
+   <div class="card"><span class="tag">Week 2</span><h3>Networking & DNS</h3><ul><li>IP addresses, ports, TCP/UDP</li><li>HTTP status codes and TLS</li><li>A, AAAA, CNAME, MX, TXT, NS</li><li>Use dig, curl, ping and traceroute</li><li>Diagnose a deliberately wrong DNS record in a lab</li></ul></div>
+   <div class="card"><span class="tag">Week 3</span><h3>Hosting, email & WordPress</h3><ul><li>Apache/Nginx, PHP and databases</li><li>cPanel concepts and account limits</li><li>IMAP, POP3, SMTP</li><li>SPF, DKIM and DMARC</li><li>WordPress errors, backups and safe triage</li></ul></div>
+   <div class="card"><span class="tag">Week 4</span><h3>Support practice</h3><ul><li>Work through all practice labs</li><li>Write customer replies and escalations</li><li>Practise interview answers aloud</li><li>Review security and change safety</li><li>Run a timed mock ticket session</li></ul></div>
+  </div>
+  <h3>Mastery checklist</h3><div id="checklist" class="card"></div>
+  <button class="btn" id="resetChecks">Reset learning checklist</button>
+ </section>
+</main>
+<footer><p>Training note: this academy is an independent learning aid, not official documentation for any hosting company. Use your employer's internal runbooks, security policies, service definitions and escalation matrix for real customer work.</p><p>Use documentation from your Linux distribution, hosting control panel, web-server, DNS and mail software vendors when practising. Never test on systems or domains you do not own or have permission to use.</p></footer>
+<script>
+const commands=[
+["pwd","Print the current working directory."],["ls -lah","List files, including hidden files, with readable sizes and details."],["cd /var/log","Move into a common log directory; exact log locations vary."],["cat file.txt","Print a small text file. Avoid dumping files that may contain secrets."],["less /var/log/example.log","Read a log interactively; press q to quit."],["tail -n 100 /var/log/example.log","Show the last 100 lines of a log."],["tail -f /var/log/example.log","Follow new log lines as they are written; Ctrl+C exits."],["grep -i 'error' example.log","Find lines containing error, case-insensitively."],["grep -R 'pattern' /path","Search recursively; choose the path carefully and avoid sensitive areas."],["find /path -type f -name '*.log'","Find log files under a chosen path."],["df -h","Show filesystem space in human-readable units."],["df -i","Show inode usage; inode exhaustion can prevent file creation."],["du -sh /path","Show the total size of a directory."],["free -h","Show memory and swap summary."],["uptime","Show uptime and load averages."],["top","Interactive process and resource view; press q to quit."],["ps aux","List running processes."],["systemctl status nginx","Check a service status; service names vary."],["journalctl -u nginx --since '1 hour ago'","Read recent systemd journal entries for a service."],["whoami","Show the current user."],["id","Show user and group IDs."],["stat filename","Show file metadata, including permissions and ownership."],["ss -tulpn","Show listening sockets; process details may require elevated privileges."],["curl -I https://example.com","Request response headers; useful for status and redirects."],["curl -Iv https://example.com","Verbose connection and TLS diagnostics."],["dig example.com A","Query an A record."],["dig example.com MX","Query mail exchanger records."],["ping -c 4 example.com","Send four ICMP echo requests; failure is not proof the host is down."],["traceroute example.com","Show network path where intermediate hops respond."],["chmod 644 file","Set common file permissions; only when the intended permissions are known."],["chmod 755 directory","Set common directory permissions; not a universal fix."],["ssh user@server.example","Connect to a server over SSH, if authorised."]
+];
+const terms=[
+["A record","DNS record mapping a hostname to an IPv4 address."],["AAAA record","DNS record mapping a hostname to an IPv6 address."],["Apache","A widely used HTTP web server."],["Authoritative nameserver","DNS server that provides the official records for a DNS zone."],["Bandwidth","Amount of data transferred over a network in a period."],["cPanel","A web hosting control panel used to manage hosting-account features."],["Caching","Storing a copy of data temporarily to make later access faster."],["CDN","Content Delivery Network; distributes content through geographically spread servers."],["CNAME","DNS alias record pointing one hostname to another hostname."],["Cron","A scheduler for recurring commands or jobs on Unix-like systems."],["DKIM","Email authentication using a cryptographic signature."],["DMARC","Email policy and reporting mechanism built on SPF/DKIM alignment."],["Document root","Directory from which a website's files are served."],["FTP / SFTP","File Transfer Protocol / SSH File Transfer Protocol; SFTP is encrypted."],["HTTP","Protocol used to transfer web requests and responses."],["HTTPS","HTTP protected by TLS encryption and server authentication."],["IMAP","Protocol for accessing and synchronising email stored on a server."],["Inode","Filesystem metadata object representing a file or directory."],["Load average","Measure of runnable and uninterruptible tasks over time on Linux."],["MX record","DNS record identifying mail exchangers for a domain."],["Nameserver","Server that answers DNS queries for a zone or performs recursive lookups."],["Nginx","Web server and reverse proxy commonly used in hosting."],["PHP-FPM","Process manager commonly used to serve PHP applications."],["POP3","Protocol for retrieving email from a mailbox."],["Propagation","Informal description of DNS caches updating after record/delegation changes."],["PTR record","Reverse DNS record mapping an IP address to a hostname."],["SLA","Service Level Agreement; defines service commitments and response/resolution targets."],["SMTP","Protocol used to send email."],["SPF","DNS policy describing authorised sending sources for a domain."],["SSH","Encrypted protocol for remote shell access."],["SSL/TLS","Cryptographic protocols used to secure network connections; TLS is the modern successor to SSL."],["TTL","Time To Live; cache duration for DNS data."],["VPS","Virtual Private Server."],["WAF","Web Application Firewall; filters potentially harmful HTTP requests."]
+];
+const checklist=["I can navigate Linux directories and explain absolute vs relative paths.","I can read logs with less, tail and grep.","I can explain users, groups, ownership and 644/755 permissions.","I can check disk space, inodes, memory and processes.","I can explain what a web server, PHP and a database each do.","I can explain A, AAAA, CNAME, MX, TXT and NS records.","I know how to use dig to inspect DNS answers.","I can explain HTTP status codes 200, 301, 403, 404, 500, 502, 503 and 504.","I can explain the difference between IMAP, POP3 and SMTP.","I understand the purpose of SPF, DKIM and DMARC.","I can describe a safe first response to common WordPress errors.","I know when a ticket must be escalated.","I can write a clear customer update and an evidence-based escalation note.","I understand identity verification, least privilege and production change safety."];
+const $=s=>document.querySelector(s);
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',String(x===b)));document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!==b.dataset.tab);window.scrollTo({top:document.querySelector('nav').offsetTop-8,behavior:'smooth'});}));
+function addCopyButtons(root=document){root.querySelectorAll('.copy').forEach(b=>b.onclick=async()=>{const t=b.parentElement.querySelector('pre').textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch(e){b.textContent='Select + copy'}setTimeout(()=>b.textContent='Copy',1300)});}
+function renderCommands(filter=''){const root=$('#commandList');root.innerHTML='';commands.filter(x=>(x[0]+' '+x[1]).toLowerCase().includes(filter.toLowerCase())).forEach(c=>{const d=document.createElement('div');d.className='card';d.innerHTML='<div class="cmd"><pre></pre><button class="copy">Copy</button></div><p class="desc"></p>';d.querySelector('pre').textContent=c[0];d.querySelector('.desc').textContent=c[1];root.appendChild(d)});addCopyButtons(root);}
+renderCommands();$('#cmdSearch').addEventListener('input',e=>renderCommands(e.target.value));
+function renderTerms(filter=''){const root=$('#glossaryList');root.innerHTML='';terms.filter(x=>(x[0]+' '+x[1]).toLowerCase().includes(filter.toLowerCase())).forEach(t=>{const d=document.createElement('div');d.className='card';d.innerHTML='<h3></h3><p class="muted"></p>';d.querySelector('h3').textContent=t[0];d.querySelector('p').textContent=t[1];root.appendChild(d)});}
+renderTerms();$('#glossSearch').addEventListener('input',e=>renderTerms(e.target.value));
+const key='l1academy-checks';let saved=[];try{saved=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}
+const root=$('#checklist');checklist.forEach((t,i)=>{const label=document.createElement('label');label.className='check';const input=document.createElement('input');input.type='checkbox';input.checked=!!saved[i];input.addEventListener('change',update);const span=document.createElement('span');span.textContent=t;label.append(input,span);root.appendChild(label)});
+function update(){const inputs=[...root.querySelectorAll('input')],n=inputs.filter(x=>x.checked).length;$('#progressText').textContent=`${n} of ${inputs.length} completed`;$('#progressBar').style.width=(n/inputs.length*100)+'%';try{localStorage.setItem(key,JSON.stringify(inputs.map(x=>x.checked)))}catch(e){}}
+$('#resetChecks').addEventListener('click',()=>{root.querySelectorAll('input').forEach(x=>x.checked=false);update()});update();addCopyButtons();
+</script>
+</body></html>
