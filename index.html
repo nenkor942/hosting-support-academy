@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -34,6 +33,11 @@ code,pre{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}code{backgro
 details{border:1px solid var(--line);border-radius:11px;padding:12px 14px;margin:9px 0;background:#17232e}summary{cursor:pointer;font-weight:750}details p,details ul{color:var(--muted)}
 ul,ol{padding-left:22px}li{margin:5px 0}
 .check{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}.check input{margin-top:5px;accent-color:var(--accent);transform:scale(1.15)}
+.lesson-completion{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:20px 0 8px;padding:13px 15px;border:1px solid var(--line);border-radius:11px;background:#142a2a}
+.lesson-completion input{width:18px;height:18px;accent-color:var(--accent)}
+.lesson-completion label{font-weight:750;cursor:pointer}
+.lesson-status{margin-left:auto;color:var(--muted);font-size:.84rem}
+a{color:#8edbc6}a:hover{color:#c1f3e5}
 input[type=search]{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);font:inherit;margin:10px 0}
 .kbd{font-family:monospace;border:1px solid var(--line);border-bottom-width:3px;border-radius:5px;padding:1px 5px;color:var(--muted)}
 footer{max-width:1180px;margin:auto;padding:0 22px 40px;color:var(--muted);font-size:.85rem}
@@ -48,7 +52,11 @@ footer{max-width:1180px;margin:auto;padding:0 22px 40px;color:var(--muted);font-
  <div class="badges"><span class="badge">Level 1 support</span><span class="badge">Linux & networking</span><span class="badge">cPanel / WordPress</span><span class="badge">Ticket handling</span></div>
 </header>
 <main>
- <div class="progressbox"><div class="progresshead"><strong>Your learning progress</strong><span id="progressText" class="muted">0 of 0 completed</span></div><div class="bar"><i id="progressBar"></i></div><p class="small">Your checklist is saved in this browser when local storage is available.</p></div>
+ <div class="progressbox">
+  <div class="progresshead"><strong>Your learning progress</strong><span id="progressText" class="muted" aria-live="polite">0 of 29 learning goals complete · 0%</span></div>
+  <div class="bar" id="progressTrack" role="progressbar" aria-label="Academy learning progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="progressBar"></i></div>
+  <p id="progressHint" class="small">Complete a chapter and tick off the skills you can confidently demonstrate. Your progress is saved in this browser.</p>
+ </div>
  <nav role="tablist" aria-label="Academy chapters">
   <button role="tab" aria-selected="true" data-tab="start">Start here</button>
   <button role="tab" aria-selected="false" data-tab="tickets">Ticket workflow</button>
@@ -59,6 +67,7 @@ footer{max-width:1180px;margin:auto;padding:0 22px 40px;color:var(--muted);font-
   <button role="tab" aria-selected="false" data-tab="email">Email</button>
   <button role="tab" aria-selected="false" data-tab="wp">WordPress</button>
   <button role="tab" aria-selected="false" data-tab="security">Security</button>
+  <button role="tab" aria-selected="false" data-tab="playbooks">Troubleshooting playbooks</button>
   <button role="tab" aria-selected="false" data-tab="labs">Practice labs</button>
   <button role="tab" aria-selected="false" data-tab="people">Customers</button>
   <button role="tab" aria-selected="false" data-tab="interview">Interview</button>
@@ -212,8 +221,46 @@ footer{max-width:1180px;margin:auto;padding:0 22px 40px;color:var(--muted);font-
   <div class="card"><p><code>rm</code>, <code>chmod -R</code>, <code>chown -R</code>, <code>iptables</code>/<code>ufw</code>, <code>systemctl restart</code>, package upgrades, database writes and broad <code>find ... -exec</code> operations can have significant impact. Learn what they do in a lab; use them in production only under explicit authority and documented procedure.</p></div>
  </section>
 
+ <section id="playbooks" hidden>
+  <h2>10. Practical troubleshooting playbooks</h2>
+  <p class="muted">Use these as structured thinking guides, not as permission to make changes. Follow the provider's runbooks, verify the account and domain, and escalate anything outside your access.</p>
+  <div class="card">
+   <span class="tag">Website unavailable</span><h3>Start broad, then isolate the layer</h3>
+   <ol>
+    <li>Confirm the exact domain/URL, when the issue began, the error shown and whether all visitors are affected.</li>
+    <li>Test the hostname and the <code>www</code> version separately. Note redirects and the HTTP status code.</li>
+    <li>Check DNS answers (A/AAAA/CNAME) and compare them with the provider's expected values. Do not guess or overwrite records.</li>
+    <li>Check whether the hosting account is active and whether a known service incident exists.</li>
+    <li>If authorised, inspect the relevant access/error logs and account resource limits. Record timestamps and exact errors.</li>
+    <li>Make only approved, reversible changes; repeat the original test and document the result.</li>
+   </ol>
+  </div>
+  <div class="grid">
+   <div class="card"><span class="tag">HTTP 403 / 404</span><h3>Access denied or not found</h3><ul><li><b>403:</b> check the requested path, file/directory permissions, ownership, access rules, authentication and security blocks.</li><li><b>404:</b> check the URL spelling, document root, file existence, rewrite rules and whether the request reaches the expected site.</li><li>Do not blindly apply <code>chmod 777</code> or replace <code>.htaccess</code>; preserve the original and follow approved procedures.</li></ul></div>
+   <div class="card"><span class="tag">HTTP 500 / 502 / 503 / 504</span><h3>Server or application errors</h3><ul><li><b>500:</b> inspect the application/web-server error log around the timestamp; consider PHP errors, configuration and resource limits.</li><li><b>502:</b> a gateway/proxy did not receive a valid upstream response; note web-server and PHP-FPM evidence.</li><li><b>503:</b> service temporarily unavailable; check maintenance, overload, resource limits or upstream health.</li><li><b>504:</b> an upstream response timed out; record request timing and escalate persistent server-side symptoms.</li></ul></div>
+   <div class="card"><span class="tag">SSL / HTTPS</span><h3>Certificate and redirect checks</h3><ul><li>Confirm the exact hostname: apex domain and <code>www</code> may need separate coverage.</li><li>Check certificate validity dates, hostname/SAN coverage and whether the served certificate matches the expected one.</li><li>Look for mixed-content warnings and redirect loops.</li><li>Do not disable HTTPS or weaken TLS as a workaround. Escalate certificate deployment or server configuration issues beyond L1 permissions.</li></ul></div>
+   <div class="card"><span class="tag">Mailbox cannot send</span><h3>Separate sending from receiving</h3><ul><li>Ask for the sender, recipient domain, timestamp, mail client and exact bounce/error text.</li><li>Determine whether webmail works and whether one or multiple mailboxes are affected.</li><li>Check mailbox quota, SMTP host/port/encryption settings and authentication, using the provider's documented settings.</li><li>For delivery/reputation issues, collect the full bounce and message headers; SPF, DKIM and DMARC are clues, not a reason to edit DNS blindly.</li></ul></div>
+   <div class="card"><span class="tag">Slow website</span><h3>Measure before changing</h3><ul><li>Ask when it started, which pages are slow and whether the issue is constant or intermittent.</li><li>Compare a static page with a dynamic page; note response time, status and whether the delay is at DNS, connection, server response or page assets.</li><li>Check account resource graphs/limits and recent changes if available.</li><li>Avoid promising a cause based on one speed test. Escalate with reproducible measurements.</li></ul></div>
+   <div class="card"><span class="tag">Backup / restore request</span><h3>Protect data and confirm scope</h3><ul><li>Verify the requester is authorised and confirm the exact domain/account, backup date and restore scope.</li><li>Clarify whether files, databases, mail or the entire account are needed.</li><li>Explain that restoring can overwrite newer data. Confirm approval and the required backup/rollback procedure before action.</li><li>Never promise a backup exists until you have verified its availability and retention window.</li></ul></div>
+  </div>
+  <div class="card">
+   <span class="tag">Escalation standard</span><h3>What a useful L1 escalation contains</h3>
+   <ul><li>Customer/account identifier using the approved internal format; affected domain/service.</li><li>Impact and scope: one user, one site, multiple services or multiple customers.</li><li>Start time and timezone; whether the issue is continuous or intermittent.</li><li>Exact reproduction steps, URL/hostname, error text/status and timestamps.</li><li>Checks performed and their results, including relevant log excerpts with secrets and personal data removed.</li><li>Changes made, approval received, verification performed and what remains unresolved.</li><li>A clear question or action requested from the next support tier.</li></ul>
+   <div class="note warn"><b>Never include:</b> passwords, API keys, session cookies, full payment details or unnecessary personal data in a ticket or escalation. Use approved secure channels for sensitive evidence.</div>
+  </div>
+  <div class="card">
+   <span class="tag">Reference links</span><h3>Vendor documentation worth bookmarking</h3>
+   <ul>
+    <li><a href="https://support.cpanel.net/hc/en-us/articles/360051006293--HTTP-ERROR-500-PHP-website-blank-showing-white-page-or-Internal-server-error" target="_blank" rel="noopener">cPanel: investigating PHP / HTTP 500 errors</a></li>
+    <li><a href="https://support.cpanel.net/hc/en-us/articles/360061771234-Common-Log-File-Locations" target="_blank" rel="noopener">cPanel: common log file locations</a></li>
+    <li><a href="https://developer.wordpress.org/advanced-administration/debug/debug-javascript/" target="_blank" rel="noopener">WordPress: diagnosing JavaScript errors</a></li>
+    <li><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site" target="_blank" rel="noopener">GitHub Pages: static site publishing</a></li>
+   </ul>
+  </div>
+ </section>
+
  <section id="labs" hidden>
-  <h2>10. Realistic practice labs</h2>
+  <h2>11. Realistic practice labs</h2>
   <p class="muted">Try to solve each scenario before opening the suggested approach. Use a test domain and a lab machine only.</p>
   <details><summary>Lab 1 — Domain points to the wrong server</summary><p><b>Scenario:</b> Customer moved hosting, but the domain still opens the old website.</p><p><b>Investigate:</b> check A/AAAA/CNAME, authoritative nameservers, TTL and whether www and apex records differ. Confirm the intended destination with the customer/account data.</p><p><b>Good outcome:</b> identify which DNS zone is authoritative and propose the smallest approved correction. Explain caching without promising an exact global update time.</p></details>
   <details><summary>Lab 2 — Website returns HTTP 500</summary><p><b>Scenario:</b> Site worked yesterday; after a plugin update it returns 500.</p><p><b>Investigate:</b> exact URL/time, scope, recent change, PHP/application error log, account resources and backup availability.</p><p><b>Good outcome:</b> correlate the error with the change. Follow the approved rollback/plugin isolation process or escalate with the relevant log excerpt.</p></details>
@@ -226,7 +273,7 @@ footer{max-width:1180px;margin:auto;padding:0 22px 40px;color:var(--muted);font-
  </section>
 
  <section id="people" hidden>
-  <h2>11. Customer communication</h2>
+  <h2>12. Customer communication</h2>
   <p>Customers may be stressed, non-technical or worried about lost business. Your job is to be calm, clear, accurate and respectful — not to sound clever.</p>
   <h3>A reliable reply structure</h3><ol><li>Acknowledge the issue and its impact.</li><li>Say what you checked in plain language.</li><li>Explain the finding without jargon, or define the jargon.</li><li>Give the next step and who owns it.</li><li>Set a realistic expectation; do not invent an ETA.</li></ol>
   <div class="card"><span class="tag">Example customer reply</span><p>“Thanks for reporting this. I checked the domain's DNS response and confirmed that it is currently pointing to the previous hosting destination. Before making a change, I want to confirm the new destination with you so that we do not interrupt another service. Once confirmed, I can update the record according to our procedure and then verify the result.”</p></div>
@@ -235,7 +282,7 @@ footer{max-width:1180px;margin:auto;padding:0 22px 40px;color:var(--muted);font-
  </section>
 
  <section id="interview" hidden>
-  <h2>12. Interview preparation</h2>
+  <h2>13. Interview preparation</h2>
   <p class="muted">Practise answering out loud in 60–90 seconds. Be honest about what you have done in a lab versus in a production environment.</p>
   <details><summary>“How would you troubleshoot a website that is down?”</summary><p>“First I would confirm the exact domain, URL, error and when the issue started. I would check whether it affects everyone or only one user, then verify domain/account status, DNS, HTTP response and SSL. If the site reaches the application but returns an error, I would check the authorised logs and recent changes. I would make only changes allowed by the runbook, verify the result and escalate server-level issues with evidence.”</p></details>
   <details><summary>“What is DNS?”</summary><p>“DNS is the system that translates domain names into information such as IP addresses and mail server destinations. A records point to IPv4 addresses, AAAA to IPv6, MX identifies mail exchangers, and TXT records can hold email-authentication policies. I would check which nameservers are authoritative before changing records.”</p></details>
@@ -247,12 +294,12 @@ footer{max-width:1180px;margin:auto;padding:0 22px 40px;color:var(--muted);font-
  </section>
 
  <section id="glossary" hidden>
-  <h2>13. Quick glossary</h2><input id="glossSearch" type="search" placeholder="Search glossary terms…">
+  <h2>14. Quick glossary</h2><input id="glossSearch" type="search" placeholder="Search glossary terms…">
   <div id="glossaryList" class="grid"></div>
  </section>
 
  <section id="plan" hidden>
-  <h2>14. A practical 4-week study plan</h2>
+  <h2>15. A practical 4-week study plan</h2>
   <div class="note">Aim for 45–75 minutes per day, five days a week. Understanding and explaining a concept is more valuable than memorising a long command list.</div>
   <div class="grid">
    <div class="card"><span class="tag">Week 1</span><h3>Linux foundations</h3><ul><li>Terminal navigation and files</li><li>Users, groups and permissions</li><li>Processes, services and logs</li><li>Disk, memory and CPU basics</li><li>Explain 10 commands without notes</li></ul></div>
@@ -280,9 +327,40 @@ function renderCommands(filter=''){const root=$('#commandList');root.innerHTML='
 renderCommands();$('#cmdSearch').addEventListener('input',e=>renderCommands(e.target.value));
 function renderTerms(filter=''){const root=$('#glossaryList');root.innerHTML='';terms.filter(x=>(x[0]+' '+x[1]).toLowerCase().includes(filter.toLowerCase())).forEach(t=>{const d=document.createElement('div');d.className='card';d.innerHTML='<h3></h3><p class="muted"></p>';d.querySelector('h3').textContent=t[0];d.querySelector('p').textContent=t[1];root.appendChild(d)});}
 renderTerms();$('#glossSearch').addEventListener('input',e=>renderTerms(e.target.value));
-const key='l1academy-checks';let saved=[];try{saved=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}
-const root=$('#checklist');checklist.forEach((t,i)=>{const label=document.createElement('label');label.className='check';const input=document.createElement('input');input.type='checkbox';input.checked=!!saved[i];input.addEventListener('change',update);const span=document.createElement('span');span.textContent=t;label.append(input,span);root.appendChild(label)});
-function update(){const inputs=[...root.querySelectorAll('input')],n=inputs.filter(x=>x.checked).length;$('#progressText').textContent=`${n} of ${inputs.length} completed`;$('#progressBar').style.width=(n/inputs.length*100)+'%';try{localStorage.setItem(key,JSON.stringify(inputs.map(x=>x.checked)))}catch(e){}}
-$('#resetChecks').addEventListener('click',()=>{root.querySelectorAll('input').forEach(x=>x.checked=false);update()});update();addCopyButtons();
+// Progress is based on completed chapters plus demonstrated skills, not scrolling.
+const progressKey='l1academy-progress-v2';
+const legacyKey='l1academy-checks';
+const lessonSections=[...document.querySelectorAll('main section')];
+let progress={lessons:{},skills:[]};
+try{
+ const stored=JSON.parse(localStorage.getItem(progressKey)||'null');
+ if(stored && typeof stored==='object') progress={lessons:stored.lessons||{},skills:Array.isArray(stored.skills)?stored.skills:[]};
+ else { const legacy=JSON.parse(localStorage.getItem(legacyKey)||'[]'); if(Array.isArray(legacy)) progress.skills=legacy; }
+}catch(e){}
+const skillRoot=$('#checklist');
+function saveProgress(){try{localStorage.setItem(progressKey,JSON.stringify(progress));}catch(e){$('#progressHint').textContent='Progress is tracked during this visit, but this browser is blocking local storage, so it may not persist after closing the page.';}}
+function renderProgress(){
+ const lessonDone=lessonSections.filter(sec=>!!progress.lessons[sec.id]).length;
+ const skillDone=checklist.filter((_,i)=>!!progress.skills[i]).length;
+ const total=lessonSections.length+checklist.length;
+ const done=lessonDone+skillDone;
+ const percent=total?Math.round(done/total*100):0;
+ $('#progressText').textContent=`${done} of ${total} learning goals complete · ${percent}%`;
+ $('#progressBar').style.width=percent+'%';
+ $('#progressTrack').setAttribute('aria-valuenow',String(percent));
+ $('#progressHint').textContent=`${lessonDone}/${lessonSections.length} chapters completed · ${skillDone}/${checklist.length} skills demonstrated. Progress is saved in this browser.`;
+ document.querySelectorAll('.lesson-completion').forEach(w=>{const sec=w.closest('section');const done=!!progress.lessons[sec.id];w.querySelector('input').checked=done;w.querySelector('.lesson-status').textContent=done?'Chapter completed':'Not completed yet';});
+}
+lessonSections.forEach((sec,index)=>{
+ const wrap=document.createElement('div');wrap.className='lesson-completion';
+ const input=document.createElement('input');input.type='checkbox';input.id=`lesson-done-${sec.id}`;input.checked=!!progress.lessons[sec.id];
+ const label=document.createElement('label');label.htmlFor=input.id;label.textContent='I have completed this chapter';
+ const status=document.createElement('span');status.className='lesson-status';
+ input.addEventListener('change',()=>{progress.lessons[sec.id]=input.checked;saveProgress();renderProgress();});
+ wrap.append(input,label,status);sec.appendChild(wrap);
+});
+checklist.forEach((t,i)=>{const label=document.createElement('label');label.className='check';const input=document.createElement('input');input.type='checkbox';input.checked=!!progress.skills[i];input.addEventListener('change',()=>{progress.skills[i]=input.checked;saveProgress();renderProgress();});const span=document.createElement('span');span.textContent=t;label.append(input,span);skillRoot.appendChild(label)});
+$('#resetChecks').addEventListener('click',()=>{if(!confirm('Reset all chapter and skill progress in this browser?'))return;progress={lessons:{},skills:[]};saveProgress();renderProgress();});
+renderProgress();addCopyButtons();
 </script>
 </body></html>
